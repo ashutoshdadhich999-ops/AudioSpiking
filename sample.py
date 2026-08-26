@@ -45,10 +45,11 @@ def main():
     x0, wmin, wmax = next(iter(loader))
     x0 = x0.to(device)
 
-    t = torch.full((x0.shape[0],), cfg.diffusion_steps - 1, device=device, dtype=torch.long)
+    t_val = cfg.diffusion_steps - 1
+    t = torch.full((x0.shape[0],), t_val, device=device, dtype=torch.long)
     with torch.no_grad():
         noisy, _ = forward_corrupt(x0, t)
-        denoised, trajectory = reverse_sample(model, noisy, num_steps=cfg.num_spike_steps)
+        denoised, trajectory = reverse_sample(model, noisy, start_t=t_val, num_steps=cfg.num_sampling_steps)
 
     x0_real = denormalize(x0, wmin, wmax).cpu()
     noisy_real = denormalize(noisy, wmin, wmax).cpu()

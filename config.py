@@ -29,6 +29,10 @@ class Config:
 
     # ---- Spiking network ----
     num_spike_steps: int = 10            # simulation timesteps per forward pass
+    num_sampling_steps: int = 1          # reverse-diffusion steps (see diffusion.py
+                                          # docstring: 1 is mathematically correct for
+                                          # this non-Markovian schedule; raise only for
+                                          # illustrating a sampling trajectory)
     beta: float = 0.85                   # LIF membrane decay
     base_channels: int = 24
     time_emb_dim: int = 128

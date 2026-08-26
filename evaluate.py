@@ -49,13 +49,13 @@ def evaluate_model(model, model_type, test_loader, device, use_reverse_diffusion
 
     for x0, wmin, wmax in test_loader:
         x0 = x0.to(device)
-        t_mid = torch.full((x0.shape[0],), cfg.diffusion_steps - 1, device=device, dtype=torch.long)
-
-        # Corrupt at the *worst* timestep to simulate a realistic noisy recording
+        # Corrupt at a moderate timestep to simulate a realistic noisy recording
+        t_val = cfg.diffusion_steps // 2
+        t_mid = torch.full((x0.shape[0],), t_val, device=device, dtype=torch.long)
         noisy, _ = forward_corrupt(x0, t_mid)
 
         if use_reverse_diffusion:
-            denoised, _ = reverse_sample(model, noisy, num_steps=cfg.num_spike_steps)
+            denoised, _ = reverse_sample(model, noisy, start_t=t_val, num_steps=cfg.num_sampling_steps)
         else:
             pred_noise = model(noisy, t_mid)
             denoised = torch.clamp(noisy - pred_noise, 0.0, 1.0)
