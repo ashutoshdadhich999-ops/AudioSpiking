@@ -34,7 +34,7 @@ class Config:
                                           # this non-Markovian schedule; raise only for
                                           # illustrating a sampling trajectory)
     beta: float = 0.85                   # LIF membrane decay
-    base_channels: int = 24
+    base_channels: int = 16
     time_emb_dim: int = 128
     # NOTE: at L=16000, memory/compute scales with num_spike_steps * base_channels.
     # These defaults comfortably fit an 8-12GB GPU with batch_size=64. If you're
